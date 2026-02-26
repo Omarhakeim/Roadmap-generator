@@ -1,0 +1,93 @@
+import { useState } from "react";
+import jsPDF from "jspdf";
+
+export default function Home() {
+  const [language, setLanguage] = useState("en");
+  const [name, setName] = useState("");
+  const [track, setTrack] = useState("");
+  const [level, setLevel] = useState("");
+  const [challenge, setChallenge] = useState("");
+
+  const generatePDF = () => {
+    const doc = new jsPDF();
+    doc.setFontSize(18);
+    doc.text(`Career Roadmap for ${name}`, 20, 20);
+
+    doc.setFontSize(14);
+    doc.text(`Track: ${track}`, 20, 40);
+    doc.text(`Level: ${level}`, 20, 50);
+    doc.text(`Main Challenge: ${challenge}`, 20, 60);
+
+    doc.setFontSize(12);
+    doc.text("90 Day Plan:", 20, 80);
+    doc.text("- Phase 1: Foundation", 25, 90);
+    doc.text("- Phase 2: Application", 25, 100);
+    doc.text("- Phase 3: Positioning", 25, 110);
+
+    doc.save(`${name}_Roadmap.pdf`);
+  };
+
+  return (
+    <div className="min-h-screen bg-primary text-white p-10">
+      <div className="max-w-3xl mx-auto bg-white text-primary rounded-2xl shadow-2xl p-8">
+
+        <div className="flex justify-between mb-6">
+          <h1 className="text-2xl font-bold">Roadmap Generator</h1>
+          <button
+            onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+            className="bg-accent text-primary px-4 py-2 rounded-lg"
+          >
+            {language === "en" ? "عربي" : "English"}
+          </button>
+        </div>
+
+        <div className="space-y-6">
+
+          <input
+            type="text"
+            placeholder={language === "en" ? "Full Name" : "الاسم بالكامل"}
+            className="w-full p-3 border rounded-lg"
+            onChange={(e) => setName(e.target.value)}
+          />
+
+          <select
+            className="w-full p-3 border rounded-lg"
+            onChange={(e) => setTrack(e.target.value)}
+          >
+            <option value="">
+              {language === "en" ? "Select Track" : "اختر التراك"}
+            </option>
+            <option value="Process & Production">Process & Production</option>
+            <option value="Supply Chain">Supply Chain</option>
+            <option value="Design">Design</option>
+          </select>
+
+          <select
+            className="w-full p-3 border rounded-lg"
+            onChange={(e) => setLevel(e.target.value)}
+          >
+            <option value="">
+              {language === "en" ? "Select Level" : "اختر المستوى"}
+            </option>
+            <option value="Student">Student</option>
+            <option value="Fresh Graduate">Fresh Graduate</option>
+            <option value="Working Professional">Working Professional</option>
+          </select>
+
+          <textarea
+            placeholder={language === "en" ? "Main Challenge" : "أكبر تحدي مهني"}
+            className="w-full p-3 border rounded-lg"
+            onChange={(e) => setChallenge(e.target.value)}
+          />
+
+          <button
+            onClick={generatePDF}
+            className="w-full bg-secondary text-white p-3 rounded-lg font-bold hover:bg-accent hover:text-primary transition"
+          >
+            {language === "en" ? "Generate Roadmap PDF" : "إنشاء ملف الـ PDF"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
